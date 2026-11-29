@@ -1,0 +1,5 @@
+{$DEMO_DOMAIN} {
+    encode zstd gzip
+    header X-Robots-Tag "noindex, nofollow"
+    reverse_proxy web:3000
+}

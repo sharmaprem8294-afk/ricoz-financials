@@ -1,0 +1,63 @@
+# Local DEMO only. MongoDB has no published port and no authentication here.
+# Use authenticated managed MongoDB and reviewed controls before handling real data.
+services:
+  mongo:
+    image: mongo:8.0
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet --eval 'try { if (db.hello().isWritablePrimary) { quit(0); } rs.status(); } catch (e) { rs.initiate({_id:"rs0",members:[{_id:0,host:"mongo:27017"}]}); } quit(1);'
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  api:
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    init: true
+    environment:
+      PORT: '4000'
+      NODE_ENV: production
+      DEMO_MODE: 'true'
+      MONGODB_URI: mongodb://mongo:27017/ricoz_demo?replicaSet=rs0
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY: 'true'
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        API_INTERNAL_URL: http://api:4000
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_URL: http://api:4000
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  mongo_data:

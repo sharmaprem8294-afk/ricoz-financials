@@ -1,14 +1,34 @@
 {
-  "name": "ricoz-financials",
+  "name": "ricoz-finance",
+  "private": true,
   "version": "1.0.0",
-  "description": "RicozFinancials - enterprise financial reporting dashboard (demo)",
-  "main": "server.js",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "start": "node server.js"
+    "dev": "concurrently -n api,web -c red,cyan \"npm run dev -w @ricoz/api\" \"npm run dev -w @ricoz/web\"",
+    "build": "npm run build -w @ricoz/web",
+    "start": "concurrently -n api,web \"npm start -w @ricoz/api\" \"npm start -w @ricoz/web\"",
+    "test": "npm test -w @ricoz/api",
+    "typecheck": "npm run typecheck -w @ricoz/web",
+    "test:e2e": "npm run build && playwright test",
+    "test:mongo": "node --test tests/integration/mongo.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm test && npm run typecheck && npm run build"
   },
-  "dependencies": {
-    "express": "^4.19.2",
-    "express-session": "^1.18.0",
-    "bcryptjs": "^2.4.3"
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "concurrently": "^9.2.1",
+    "mongodb-memory-server-core": "^11.4.0",
+    "prettier": "^3.10.1"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

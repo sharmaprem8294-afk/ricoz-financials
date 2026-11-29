@@ -1,0 +1,3 @@
+date,reference,accountCode,debit,credit,description,cashFlowCategory,counterpartyEntityId
+2026-03-28,BAD-001,1000,10000,0,Unbalanced demo transaction,operating,
+2026-03-28,BAD-001,4000,0,9000,Unbalanced demo transaction,operating,

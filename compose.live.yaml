@@ -1,0 +1,25 @@
+# Optional public DEMO deployment. Requires DNS pointing to your server.
+# Use only fictional data; both demo roles remain intentionally public.
+services:
+  api:
+    environment:
+      WEB_ORIGIN: https://${DEMO_DOMAIN:?Set DEMO_DOMAIN in your root .env}
+      COOKIE_SECURE: 'true'
+      TRUST_PROXY: 'true'
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      DEMO_DOMAIN: ${DEMO_DOMAIN:?Set DEMO_DOMAIN in your root .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+volumes:
+  caddy_data:
+  caddy_config:
