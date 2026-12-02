@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ricoz Finance — User Guide</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm 20mm 16mm;
+        @bottom-center {
+          content: counter(page);
+          font:
+            8.5pt -apple-system,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
+          color: #8b8f98;
+        }
+        @bottom-right {
+          content: 'Ricoz Finance · User Guide';
+          font:
+            8pt -apple-system,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
+          color: #a8adb6;
+        }
+      }
+      :root {
+        --ink: #1c2431;
+        --muted: #5d6675;
+        --line: #e3e6eb;
+        --red: #c8102e;
+        --soft: #f7f8fa;
+        --amber: #b45309;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.5;
+        color: var(--ink);
+        margin: 0;
+      }
+      h1 {
+        font-size: 25pt;
+        line-height: 1.1;
+        margin: 0 0 6px;
+        letter-spacing: -0.6px;
+      }
+      h2 {
+        font-size: 13pt;
+        margin: 20px 0 7px;
+        padding-top: 9px;
+        border-top: 1.5px solid var(--ink);
+        page-break-after: avoid;
+      }
+      h3 {
+        font-size: 10.4pt;
+        margin: 13px 0 4px;
+        page-break-after: avoid;
+      }
+      p {
+        margin: 0 0 7px;
+      }
+      ul,
+      ol {
+        margin: 4px 0 8px;
+        padding-left: 17px;
+      }
+      li {
+        margin-bottom: 2.5px;
+      }
+      code {
+        font-family: 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 8.6pt;
+        background: #eef0f4;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      pre {
+        background: #161b22;
+        color: #e6edf3;
+        padding: 10px 12px;
+        border-radius: 4px;
+        font-family: 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 8.2pt;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+        margin: 6px 0 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 6px 0 12px;
+        font-size: 8.7pt;
+        page-break-inside: avoid;
+      }
+      th {
+        text-align: left;
+        background: var(--soft);
+        border-bottom: 1.5px solid var(--line);
+        padding: 5px 7px;
+        font-size: 8.2pt;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 5px 7px;
+        vertical-align: top;
+      }
+      .avoid {
+        page-break-inside: avoid;
+      }
+      .cover {
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+      }
+      .eyebrow {
+        font-size: 8pt;
+        letter-spacing: 2.4px;
+        color: var(--red);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .sub {
+        font-size: 10.5pt;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .meta {
+        font-size: 8.3pt;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .note {
+        background: var(--soft);
+        border-left: 3px solid var(--ink);
+        padding: 9px 12px;
+        margin: 9px 0;
+        font-size: 9pt;
+        page-break-inside: avoid;
+      }
+      .warn {
+        background: #fff7ed;
+        border-left: 3px solid var(--amber);
+        padding: 9px 12px;
+        margin: 9px 0;
+        font-size: 9pt;
+        page-break-inside: avoid;
+      }
+      .stop {
+        background: #fdf2f4;
+        border-left: 3px solid var(--red);
+        padding: 9px 12px;
+        margin: 9px 0;
+        font-size: 9pt;
+        page-break-inside: avoid;
+      }
+      .grid2 {
+        display: flex;
+        gap: 10px;
+      }
+      .card {
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 9px 11px;
+        page-break-inside: avoid;
+      }
+      .card strong {
+        display: block;
+        font-size: 9.2pt;
+        margin-bottom: 2px;
+      }
+      .card span {
+        font-size: 8.4pt;
+        color: var(--muted);
+      }
+      figure {
+        margin: 8px 0 12px;
+        page-break-inside: avoid;
+      }
+      figure img {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      figcaption {
+        font-size: 8.2pt;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .toc {
+        background: var(--soft);
+        border-radius: 4px;
+        padding: 10px 14px;
+        margin: 10px 0 4px;
+        font-size: 9pt;
+      }
+      .toc ol {
+        margin: 2px 0 0;
+        columns: 2;
+      }
+      footer-demo {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cover">
+      <div class="eyebrow">User Guide · Demonstration Project</div>
+      <h1>Ricoz Finance</h1>
+      <div class="sub">
+        A multi-entity financial workspace: what it does, how to use it, and where it stops.
+      </div>
+      <div class="meta">
+        Audience: business users, reviewers, demo visitors · Version 1.0 · Repository
+        <code>sharmaprem8294-afk/ricoz-financials</code>
+      </div>
+    </div>
+
+    <div class="stop">
+      <strong>Read this first.</strong> This is a public, fictional demonstration. Both demo
+      profiles are selectable by anyone. There is no SMS/OTP login, no password, and no real
+      financial records. Do not enter personal information, real company data, or confidential
+      numbers. Data lives in memory and is erased when the API restarts, unless MongoDB is
+      configured.
+    </div>
+
+    <div class="toc">
+      <strong>What this guide covers</strong>
+      <ol>
+        <li>The 60-second overview</li>
+        <li>Signing in and knowing your role</li>
+        <li>Reading the dashboard</li>
+        <li>Entities and company structure</li>
+        <li>Importing financial data</li>
+        <li>Adjustment journals</li>
+        <li>The five reports</li>
+        <li>Exports, printing, and PDF</li>
+        <li>People, access, and audit history</li>
+        <li>Limits you must not ignore</li>
+        <li>Troubleshooting</li>
+      </ol>
+    </div>
+
+    <h2>1. The 60-second overview</h2>
+    <p>
+      Ricoz Finance is a replacement for the spreadsheet-and-email workflow a small group of
+      companies uses to keep its books. One workspace holds
+      <strong>many companies (entities)</strong>, keeps every transaction as a
+      <strong>balanced ledger entry</strong>, and produces the reports a finance team actually
+      reads: profit &amp; loss, balance sheet, cash flow, trial balance, and a combined view.
+    </p>
+
+    <div class="grid2">
+      <div class="card">
+        <strong>It is a workspace, not a tenant</strong
+        ><span
+          >One business group. Admins see everything; a User sees only the companies assigned to
+          them.</span
+        >
+      </div>
+      <div class="card">
+        <strong>Every number is derived</strong
+        ><span
+          >Reports are calculated from posted journals. Nothing is typed directly into a
+          report.</span
+        >
+      </div>
+    </div>
+
+    <h3>What a typical day looks like</h3>
+    <ol>
+      <li>
+        Sign in as <strong>Admin</strong> if you are setting things up, or as
+        <strong>User</strong> to see restricted access.
+      </li>
+      <li>
+        Pick a <strong>reporting scope</strong> in the dark filter bar: which entities, from/to
+        dates. Everything below it changes.
+      </li>
+      <li>Read the <strong>Overview</strong> for six headline numbers and trend charts.</li>
+      <li>
+        On hooking up real data for the day, go to <strong>Import center</strong>, upload a
+        CSV/XLSX, map columns, preview, then confirm.
+      </li>
+      <li>
+        Open <strong>Profit &amp; loss</strong> (period) or <strong>Balance sheet</strong> (as-of
+        date), then export or print.
+      </li>
+    </ol>
+
+    <h3>Where the boundaries are</h3>
+    <ul>
+      <li>
+        Combined reports <strong>add</strong> entities together. They are not legal consolidation:
+        no intercompany elimination, no ownership accounting, no FX translation.
+      </li>
+      <li>The system stores INR, April–March fiscal year, and a shared chart of accounts.</li>
+      <li>
+        Posted entries are <strong>append-only</strong>. You fix a mistake with a reversing journal,
+        not an edit.
+      </li>
+    </ul>
+
+    <h2>2. Signing in and knowing your role</h2>
+    <figure>
+      <img src="screens/overview.png" alt="Overview screen after signing in as Admin" />
+      <figcaption>
+        After sign-in: the persistent left navigation, the scope filter bar, and the Overview page.
+      </figcaption>
+    </figure>
+    <p>The sign-in screen offers two buttons. They are demo profiles, not authentication.</p>
+    <table>
+      <tr>
+        <th style="width: 22%">Profile</th>
+        <th>What it can do</th>
+        <th style="width: 26%">What it cannot do</th>
+      </tr>
+      <tr>
+        <td>
+          <strong>Explore as Admin</strong><br /><span style="color: #5d6675">Aarav Sharma</span>
+        </td>
+        <td>
+          Every entity, every report, import, adjustment, plus
+          <strong>People &amp; access</strong> user management.
+        </td>
+        <td>Nothing inside the demo is hidden from an Admin.</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Explore as User</strong><br /><span style="color: #5d6675">Priya Mehta</span>
+        </td>
+        <td>
+          Assigned entities: read reports, import, preview and commit imports into those entities.
+        </td>
+        <td>
+          No user administration, no <strong>Post adjustment</strong> button, no entities outside
+          the assignment.
+        </td>
+      </tr>
+    </table>
+    <p>
+      Permissions are enforced by the server, not by hiding buttons. A restricted User who calls the
+      API directly still gets <code>403</code>.
+    </p>
+    <div class="note">
+      <strong>Sessions.</strong> Signing in sets an opaque, HTTP-only cookie that lasts about eight
+      hours. Signing out revokes it. Two browsers = two independent sessions. Signing in twice in
+      the same browser replaces the earlier session.
+    </div>
+
+    <h2>3. Reading the dashboard</h2>
+    <h3>The scope bar is global</h3>
+    <p>Under the page title there is a filter bar containing:</p>
+    <ul>
+      <li>
+        <strong>Select entities</strong> — the companies included in everything you are looking at.
+        Your selection survives page changes.
+      </li>
+      <li>
+        <strong>From / To dates</strong> — with quick presets such as the fiscal year
+        <em>FY 2025–26</em> and a quarter preset.
+      </li>
+      <li><strong>Apply dates</strong> — commits the dates. Presets apply immediately.</li>
+    </ul>
+    <div class="warn">
+      <strong>Two clocks, one screen.</strong> Profit &amp; loss, expenses, and cash-flow categories
+      cover the <em>selected period</em>. Assets, liabilities, equity, and trial balance are
+      <em>cumulative through the end date</em>. The same screen therefore answers "how did we do
+      this year?" and "where do we stand today?" — read each figure's subtitle.
+    </div>
+
+    <h3>The six headline numbers</h3>
+    <table>
+      <tr>
+        <th style="width: 26%">Card</th>
+        <th>Meaning</th>
+      </tr>
+      <tr>
+        <td>Companies</td>
+        <td>Entities in the current scope, and how many are active.</td>
+      </tr>
+      <tr>
+        <td>Total assets</td>
+        <td>Asset closing balance at the end date.</td>
+      </tr>
+      <tr>
+        <td>Total liabilities</td>
+        <td>Liability closing balance at the end date.</td>
+      </tr>
+      <tr>
+        <td>Revenue</td>
+        <td>Revenue movements inside the period.</td>
+      </tr>
+      <tr>
+        <td>Expenses</td>
+        <td>Expense movements inside the period.</td>
+      </tr>
+      <tr>
+        <td>Net profit</td>
+        <td>Revenue minus expenses for the period.</td>
+      </tr>
+    </table>
+
+    <h3>The panels</h3>
+    <ul>
+      <li><strong>Revenue &amp; expenses</strong> — month-by-month bars for the period.</li>
+      <li>
+        <strong>Expense breakdown</strong> — the expense accounts carrying positive balances,
+        largest first.
+      </li>
+      <li>
+        <strong>Entity performance</strong> — one row per company with revenue, expenses, net
+        profit, status; the baseline for spotting the company that needs attention.
+      </li>
+      <li>
+        <strong>Recent activity</strong> — the latest audit events, so you can see who changed what.
+      </li>
+      <li>
+        <strong>Workspace checklist</strong> — pending imports, balance-sheet reconciliation, and a
+        storage warning.
+      </li>
+    </ul>
+    <div class="note">
+      The checklist's <em>Balance sheet reconciles</em> line shows
+      <code>Assets − liabilities − equity</code>. On the sample data it is ₹0. If it is not zero,
+      something is wrong with posted data — investigate before presenting numbers.
+    </div>
+
+    <h2>4. Entities and company structure</h2>
+    <p>
+      <strong>Companies &amp; entities</strong> lists every company in your scope as a card:
+      monogram, status, industry, entity code (for example <code>RZ-001</code>), parent
+      relationship, fiscal year and currency.
+    </p>
+    <h3>Creating or editing a company (Admin)</h3>
+    <ol>
+      <li>Click <strong>Add entity</strong>, or edit an existing card.</li>
+      <li>Enter a <strong>name</strong> (required). The code is generated automatically.</li>
+      <li>
+        Choose a <strong>parent</strong> to record a subsidiary relationship. Cycles are rejected;
+        an entity cannot parent itself.
+      </li>
+      <li>
+        Set status <strong>active</strong> or <strong>inactive</strong>. Inactive companies still
+        appear in historical reports but reject new imports and adjustments.
+      </li>
+      <li>Optionally assign users. Admin access is global regardless of assignment.</li>
+    </ol>
+    <div class="note">
+      Currency and fiscal-year start are fixed to INR and April in this demo, and there is
+      <strong>no delete</strong> for an entity — by design, so financial history is never orphaned.
+    </div>
+
+    <h2>5. Importing financial data</h2>
+    <figure>
+      <img src="screens/imports.png" alt="Import center upload screen" />
+      <figcaption>
+        Import center: choose the entity, drop a file, then map and validate before anything is
+        posted.
+      </figcaption>
+    </figure>
+    <h3>The three steps</h3>
+    <ol>
+      <li>
+        <strong>Upload your file.</strong> Pick an <em>active</em> entity, then drop or browse a
+        CSV/XLSX file.
+      </li>
+      <li>
+        <strong>Map &amp; validate.</strong> Tell the system which column holds the date, reference,
+        account code, debit, credit, cash-flow category, description, counterparty. Then
+        <strong>Validate &amp; preview</strong>. Nothing is posted at this step.
+      </li>
+      <li>
+        <strong>Review &amp; import.</strong> Check the preview and row errors, then
+        <strong>Confirm &amp; import</strong>. The server re-validates and posts atomically.
+      </li>
+    </ol>
+    <h3>What the file must look like</h3>
+    <table>
+      <tr>
+        <th style="width: 24%">Column</th>
+        <th>Rule</th>
+      </tr>
+      <tr>
+        <td>date</td>
+        <td><code>YYYY-MM-DD</code>, a real calendar date.</td>
+      </tr>
+      <tr>
+        <td>reference</td>
+        <td>
+          Required, up to 80 characters. Rows with the same date + reference form one journal.
+        </td>
+      </tr>
+      <tr>
+        <td>accountCode</td>
+        <td>Must already exist in the shared chart (e.g. <code>1000</code>, <code>5200</code>).</td>
+      </tr>
+      <tr>
+        <td>debit / credit</td>
+        <td>
+          Non-negative plain numbers: up to 12 integer digits and 2 decimals. No ₹, no commas, no
+          scientific notation. One side per line.
+        </td>
+      </tr>
+      <tr>
+        <td>cashFlowCategory</td>
+        <td>
+          <code>operating</code>, <code>investing</code>, <code>financing</code>, or
+          <code>none</code>. All lines of a journal must agree.
+        </td>
+      </tr>
+      <tr>
+        <td>description</td>
+        <td>Optional, up to 500 characters.</td>
+      </tr>
+      <tr>
+        <td>counterpartyEntityId</td>
+        <td>
+          Optional. Tags an intercompany line. It does <strong>not</strong> eliminate anything.
+        </td>
+      </tr>
+    </table>
+    <p>
+      A ready-made example lives at <code>samples/transactions.csv</code>;
+      <code>samples/invalid-transactions.csv</code>
+      deliberately fails with an unbalanced-journal error so you can see what a rejection looks
+      like. The Import center's
+      <strong>Sample CSV</strong> link downloads the template.
+    </p>
+    <h3>Hard limits</h3>
+    <ul>
+      <li>2 MB upload, 5,000 data rows, 30 columns, 80-character headers.</li>
+      <li>One worksheet only; 20 MB expanded workbook ceiling.</li>
+      <li>
+        No legacy <code>.xls</code>, no formulas, hyperlinks, rich text, macros, or encrypted
+        workbooks.
+      </li>
+    </ul>
+    <figure>
+      <img
+        src="screens/imports-preview.png"
+        alt="Import preview with mapped columns and row validation summary"
+      />
+      <figcaption>
+        After choosing a file: the suggested mapping, row/journal counts, and the validation step.
+        Posting has not happened yet.
+      </figcaption>
+    </figure>
+    <div class="warn">
+      <strong>Duplicate protection is deliberately strict.</strong> A journal is rejected if the
+      entity already has the same date + reference, <em>or</em> the same date + cash-flow category +
+      account lines — even if the reference differs. Legitimate repeats must be renumbered or
+      genuinely changed at source; do not look for a bypass.
+    </div>
+    <div class="note">
+      Imports are logged in <strong>Import history</strong> at the bottom of the page with status
+      (mapping / invalid / ready / completed), row counts, and journal counts. After a successful
+      commit the raw source rows are discarded; metadata and the first preview rows are kept.
+    </div>
+
+    <h2>6. Adjustment journals</h2>
+    <p>
+      Use <strong>Adjustments</strong> when a correction cannot come from a source file: accruals,
+      reclasses, depreciation, reversals. Each journal needs:
+    </p>
+    <ul>
+      <li>
+        an <strong>active entity</strong>, a posting date, a reference, and a cash-flow category;
+      </li>
+      <li>at least two lines, each with an account and a debit <em>or</em> a credit;</li>
+      <li><strong>equal debit and credit totals</strong>, greater than zero.</li>
+    </ul>
+    <p>
+      There is no client-side balance indicator in this demo: the server is the authority. If debits
+      and credits do not match exactly, the journal is rejected with the offending totals, and
+      nothing is posted. Amounts are checked with exact decimal arithmetic, so
+      <code>0.1 + 0.2</code> style rounding errors cannot slip through.
+    </p>
+    <div class="stop">
+      <strong>Posted means posted.</strong> There is no edit and no delete. To correct a journal,
+      post a new journal that reverses it, plus the correct entry. This is intentional: it is what
+      makes the audit trail and reports defensible.
+    </div>
+
+    <h2>7. The five reports</h2>
+    <figure>
+      <img
+        src="screens/pnl.png"
+        alt="Profit and loss report with summary cards and account table"
+      />
+      <figcaption>
+        Profit &amp; loss: three summary cards, an account-level table, and export controls.
+      </figcaption>
+    </figure>
+    <table>
+      <tr>
+        <th style="width: 20%">Report</th>
+        <th>Answers</th>
+        <th style="width: 30%">Time basis</th>
+      </tr>
+      <tr>
+        <td><strong>Profit &amp; loss</strong></td>
+        <td>Revenue, expenses, net profit by account for the chosen period.</td>
+        <td>Period movements only.</td>
+      </tr>
+      <tr>
+        <td><strong>Balance sheet</strong></td>
+        <td>
+          Assets, liabilities, equity (including accumulated unclosed earnings) as at the end date.
+        </td>
+        <td>Cumulative through the end date.</td>
+      </tr>
+      <tr>
+        <td><strong>Trial balance</strong></td>
+        <td>Closing debit and credit per account. A debit/credit sanity check.</td>
+        <td>Cumulative through the end date.</td>
+      </tr>
+      <tr>
+        <td><strong>Cash flow</strong></td>
+        <td>
+          Opening cash, operating/investing/financing movement, closing cash, and a reconciliation
+          difference.
+        </td>
+        <td>Movement inside the period, opening taken from history before it.</td>
+      </tr>
+      <tr>
+        <td><strong>Combined reports</strong></td>
+        <td>Entity comparison plus combined P&amp;L, balance sheet, and cash flow tabs.</td>
+        <td>Same rules, applied to the union of selected entities.</td>
+      </tr>
+    </table>
+    <h3>How to read cash flow</h3>
+    <p>
+      Categories are <em>declared per journal</em>, not inferred from a bank statement. A journal
+      that touches a cash account must therefore be tagged operating, investing, or financing;
+      mixed-purpose payments must be split. The footer shows a
+      <strong>reconciliation difference</strong>: the gap between actual cash movement and
+      categorised cash movement. It should be ₹0. A non-zero value means some cash movement is
+      uncategorised.
+    </p>
+    <h3>How to read combined reports</h3>
+    <p>
+      It is arithmetic addition. The banner says so, and the numbers will disagree with a chartered
+      accountant's consolidated statements if there are intercompany balances. Use it to compare
+      companies and see a group total, not to file anything.
+    </p>
+    <div class="note">
+      On the seeded sample data the headline numbers are: revenue ₹3,71,64,000, expenses
+      ₹2,12,56,440, net profit ₹1,59,07,560, assets ₹3,81,14,760, liabilities ₹51,07,200, and
+      balance check ₹0. Treat these as fixtures, not results.
+    </div>
+
+    <h2>8. Exports, printing, and PDF</h2>
+    <p>Every report and table exposes an <strong>Export</strong> control with three choices:</p>
+    <ul>
+      <li><strong>Download CSV</strong> — UTF-8 with a BOM so Excel opens it cleanly.</li>
+      <li><strong>Download Excel</strong> — a real <code>.xlsx</code> workbook.</li>
+      <li>
+        <strong>Print / Save PDF</strong> — opens the browser print dialog; choose "Save as PDF".
+      </li>
+    </ul>
+    <p>
+      Both downloads carry the selected entity and date filters, plus a header stating that this is
+      a demonstration with no statutory assurance. Text that starts with <code>=</code>,
+      <code>+</code>, <code>-</code>, or <code>@</code> is escaped so a spreadsheet cannot execute
+      it as a formula.
+    </p>
+    <div class="warn">
+      The tables' own search box and page size affect <strong>printing only</strong> — printing
+      includes all rows matching the current search, not just the visible page. CSV/Excel exports
+      <strong>ignore</strong> the table search and always follow the report filters. If a number
+      looks wrong in a download, check the date range, not the search box.
+    </div>
+
+    <h2>9. People, access, and audit history</h2>
+    <h3>People &amp; access (Admin only)</h3>
+    <p>
+      Lists team members with role, entity access, status, and sign-in capability. You can create a
+      profile, edit it, assign entities, and deactivate it. Two built-in demo identities are
+      protected: they must stay active and keep their roles.
+    </p>
+    <div class="stop">
+      New profiles <strong>cannot sign in</strong>. There is no invitation email, no OTP, and no
+      password reset. Creating a person in this demo only records intent; real authentication does
+      not exist yet.
+    </div>
+    <h3>Audit history</h3>
+    <figure>
+      <img
+        src="screens/settings.png"
+        alt="Workspace settings showing storage and demo limitations"
+      />
+      <figcaption>
+        Workspace settings states the storage mode, the authentication method, and the "before real
+        data" checklist.
+      </figcaption>
+    </figure>
+    <p>
+      The audit page shows the latest 200 visible events: sign-ins, entity/user changes, imports and
+      their outcomes, and adjustments, each with actor, action, entity, detail, and timestamp. An
+      Admin sees everything; a User sees events for permitted entities plus their own non-entity
+      actions.
+    </p>
+    <div class="note">
+      This is an <strong>application log</strong>, not tamper-proof archival. Anyone with database
+      access can change it. Do not use it as legal evidence.
+    </div>
+
+    <h2>10. Limits you must not ignore</h2>
+    <table>
+      <tr>
+        <th style="width: 30%">Area</th>
+        <th>What the demo does not do</th>
+      </tr>
+      <tr>
+        <td>Identity</td>
+        <td>
+          No OTP, SMS, passwords, recovery, or admin provisioning workflow. Sign-in is public.
+        </td>
+      </tr>
+      <tr>
+        <td>Accounting</td>
+        <td>
+          No GST/TDS, no tax computation, no period close/lock, no approval chain, no invoices, no
+          year-end closing journals.
+        </td>
+      </tr>
+      <tr>
+        <td>Consolidation</td>
+        <td>
+          No intercompany elimination, NCI, FX translation, or purchase accounting. Counterparty
+          tags are metadata only.
+        </td>
+      </tr>
+      <tr>
+        <td>Data sources</td>
+        <td>
+          No connectors to Tally, Zoho, QuickBooks, or bank feeds. Account codes must already match
+          the common chart.
+        </td>
+      </tr>
+      <tr>
+        <td>Scale</td>
+        <td>
+          Server-side pagination and background import queues are not implemented; report tables
+          render the full result set.
+        </td>
+      </tr>
+      <tr>
+        <td>Durability</td>
+        <td>
+          Without <code>MONGODB_URI</code>, everything is in memory and disappears on restart.
+          Backups, restore drills, and monitoring are not included.
+        </td>
+      </tr>
+    </table>
+
+    <h2>11. Troubleshooting</h2>
+    <table>
+      <tr>
+        <th style="width: 34%">Symptom</th>
+        <th>What it means and what to do</th>
+      </tr>
+      <tr>
+        <td>"Debits do not equal credits"</td>
+        <td>
+          A journal group is unbalanced. Every date+reference group must balance exactly. Fix the
+          source rows and upload again.
+        </td>
+      </tr>
+      <tr>
+        <td>"Duplicate journal"</td>
+        <td>
+          Same date+reference, or identical date/category/lines, already exists for that entity.
+          Renumber or correct the source; do not retry blindly.
+        </td>
+      </tr>
+      <tr>
+        <td>Account code rejected</td>
+        <td>
+          The code is not in the common chart. Add it under
+          <strong>Chart of accounts</strong> first, or map to an existing code.
+        </td>
+      </tr>
+      <tr>
+        <td>"Activate this entity before adding financial records"</td>
+        <td>
+          The entity is inactive. Reactivate it in Companies &amp; entities, or import into a
+          different entity.
+        </td>
+      </tr>
+      <tr>
+        <td>"Request origin is not allowed"</td>
+        <td>
+          You are on a different hostname/port than the API expects. Use the same URL the app was
+          started with (normally <code>http://localhost:3000</code>).
+        </td>
+      </tr>
+      <tr>
+        <td>Data vanished after a restart</td>
+        <td>Expected in memory mode. Configure MongoDB for persistence.</td>
+      </tr>
+      <tr>
+        <td>Session expired</td>
+        <td>Eight-hour cookie lifetime, or the profile was deactivated. Sign in again.</td>
+      </tr>
+    </table>
+
+    <p
+      style="
+        margin-top: 18px;
+        font-size: 8.4pt;
+        color: #5d6675;
+        border-top: 1px solid #e3e6eb;
+        padding-top: 8px;
+      "
+    >
+      Ricoz Finance is an implementation demo inspired by the visual direction of
+      innovation.ricoz.in. It is not an official Ricoz product and contains no real financial
+      records. For the engineering view — services, schema, API rules, and deployment — see the
+      companion <strong>Programmer Guide</strong>.
+    </p>
+  </body>
+</html>

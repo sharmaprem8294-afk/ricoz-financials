@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ricoz Finance — Programmer Guide</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 17mm 15mm 19mm 15mm;
+        @bottom-center {
+          content: counter(page);
+          font:
+            8.5pt -apple-system,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
+          color: #8b8f98;
+        }
+        @bottom-right {
+          content: 'Ricoz Finance · Programmer Guide';
+          font:
+            8pt -apple-system,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
+          color: #a8adb6;
+        }
+      }
+      :root {
+        --ink: #1c2431;
+        --muted: #5d6675;
+        --line: #e3e6eb;
+        --red: #c8102e;
+        --soft: #f7f8fa;
+        --blue: #0b5fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.5;
+        color: var(--ink);
+        margin: 0;
+      }
+      h1 {
+        font-size: 24pt;
+        line-height: 1.1;
+        margin: 0 0 6px;
+        letter-spacing: -0.6px;
+      }
+      h2 {
+        font-size: 12.6pt;
+        margin: 19px 0 7px;
+        padding-top: 8px;
+        border-top: 1.5px solid var(--ink);
+        page-break-after: avoid;
+      }
+      h3 {
+        font-size: 10pt;
+        margin: 12px 0 4px;
+        page-break-after: avoid;
+      }
+      h4 {
+        font-size: 9.4pt;
+        margin: 10px 0 3px;
+        page-break-after: avoid;
+      }
+      p {
+        margin: 0 0 6px;
+      }
+      ul,
+      ol {
+        margin: 3px 0 8px;
+        padding-left: 16px;
+      }
+      li {
+        margin-bottom: 2px;
+      }
+      code {
+        font-family: 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 8.3pt;
+        background: #eef0f4;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      pre {
+        background: #161b22;
+        color: #e6edf3;
+        padding: 9px 11px;
+        border-radius: 4px;
+        font-family: 'SF Mono', Menlo, Consolas, monospace;
+        font-size: 7.9pt;
+        line-height: 1.42;
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+        margin: 5px 0 10px;
+        page-break-inside: avoid;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 5px 0 11px;
+        font-size: 8.4pt;
+        page-break-inside: avoid;
+      }
+      th {
+        text-align: left;
+        background: var(--soft);
+        border-bottom: 1.5px solid var(--line);
+        padding: 5px 6px;
+        font-size: 8pt;
+        color: var(--muted);
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 4.5px 6px;
+        vertical-align: top;
+      }
+      .cover {
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 13px;
+        margin-bottom: 15px;
+      }
+      .eyebrow {
+        font-size: 8pt;
+        letter-spacing: 2.4px;
+        color: var(--red);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .sub {
+        font-size: 10.2pt;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .meta {
+        font-size: 8.2pt;
+        color: var(--muted);
+        margin-top: 9px;
+      }
+      .note {
+        background: var(--soft);
+        border-left: 3px solid var(--ink);
+        padding: 8px 11px;
+        margin: 8px 0;
+        font-size: 8.8pt;
+        page-break-inside: avoid;
+      }
+      .warn {
+        background: #fff7ed;
+        border-left: 3px solid #b45309;
+        padding: 8px 11px;
+        margin: 8px 0;
+        font-size: 8.8pt;
+        page-break-inside: avoid;
+      }
+      .stop {
+        background: #fdf2f4;
+        border-left: 3px solid var(--red);
+        padding: 8px 11px;
+        margin: 8px 0;
+        font-size: 8.8pt;
+        page-break-inside: avoid;
+      }
+      .toc {
+        background: var(--soft);
+        border-radius: 4px;
+        padding: 9px 13px;
+        margin: 9px 0 4px;
+        font-size: 8.9pt;
+      }
+      .toc ol {
+        margin: 2px 0 0;
+        columns: 2;
+      }
+      .kv {
+        font-size: 8.6pt;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 7.6pt;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 0 4px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cover">
+      <div class="eyebrow">Programmer Guide · Technical Reference</div>
+      <h1>Ricoz Finance</h1>
+      <div class="sub">
+        Architecture, data model, API contract, financial invariants, and operating notes for a
+        Next.js + Express + MongoDB demo.
+      </div>
+      <div class="meta">
+        Audience: engineers inheriting or extending the codebase · Version 1.0 · Node 22.12+ ·
+        Repository <code>sharmaprem8294-afk/ricoz-financials</code>
+      </div>
+    </div>
+
+    <div class="stop">
+      <strong>Threat model, in one line.</strong> Authentication is a public demo endpoint. Do not
+      deploy this against real financial data, real personal data, or a public audience that expects
+      privacy. The code protects authorization boundaries and data integrity; it does not protect
+      identity.
+    </div>
+
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li>Stack and workspace layout</li>
+        <li>Runtime topology and request flow</li>
+        <li>Data model</li>
+        <li>Financial engine</li>
+        <li>Import pipeline</li>
+        <li>API surface</li>
+        <li>Frontend architecture</li>
+        <li>Security posture</li>
+        <li>Testing and CI</li>
+        <li>Running, configuring, deploying</li>
+        <li>Known gaps and the order to fix them</li>
+        <li>Practical traps</li>
+      </ol>
+    </div>
+
+    <h2>1. Stack and workspace layout</h2>
+    <table>
+      <tr>
+        <th style="width: 18%">Layer</th>
+        <th style="width: 34%">Technology</th>
+        <th>Why it is there</th>
+      </tr>
+      <tr>
+        <td>Frontend</td>
+        <td>Next.js 16 (App Router, Turbopack), React 19, TypeScript strict</td>
+        <td>
+          Single client shell with catch-all routing; rewrites proxy <code>/api/*</code> to Express
+          so the browser is always same-origin.
+        </td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>Express 5, Zod 4, Mongoose 9</td>
+        <td>Owns every business rule, calculation, and authorization decision.</td>
+      </tr>
+      <tr>
+        <td>Money</td>
+        <td><code>decimal.js</code> at precision 30</td>
+        <td>No floating-point arithmetic on amounts; strings cross every boundary.</td>
+      </tr>
+      <tr>
+        <td>Files</td>
+        <td>PapaParse (CSV), ExcelJS + yauzl (XLSX), multer memory storage</td>
+        <td>Bounded parsing; ZIP expansion is checked before ExcelJS sees bytes.</td>
+      </tr>
+      <tr>
+        <td>HTTP hardening</td>
+        <td>helmet, cors, express-rate-limit, cookie-parser</td>
+        <td>Headers, origin allowlist, two rate limiters, opaque session cookie.</td>
+      </tr>
+      <tr>
+        <td>Store</td>
+        <td>MongoDB replica set via Mongoose, or an in-memory adapter</td>
+        <td>Same repository interface; memory mode exists only for zero-setup demos.</td>
+      </tr>
+    </table>
+    <pre>
+ricoz-finance/
+├── apps/
+│   ├── api/src/          app.js · store.js · accounting.js · imports.js · seed.js · server.js
+│   ├── api/test/         node:test regression suite (21 tests)
+│   └── web/
+│       ├── app/          layout.tsx (theme + WorkspaceProvider), page.tsx, [...slug]/page.tsx
+│       ├── components/   finance-app.tsx (shell/state) · views.tsx (pages) · forms.tsx · import-center.tsx · ui.tsx
+│       ├── lib/api.ts    typed contracts + fetch wrapper
+│       └── next.config.mjs   /api rewrite + security headers
+├── docs/                 API.md · ARCHITECTURE.md · DEPLOYMENT.md
+├── tests/e2e/            Playwright workspace.spec.ts
+├── tests/integration/    mongo.test.mjs (disposable replica set)
+├── samples/              valid + intentionally invalid CSV
+├── Dockerfile            three targets: dependencies → api | web-builder → web
+└── compose.yaml          mongo (replSet rs0) + api + web, loopback-published</pre>
+    <p>
+      One npm workspace root, two packages (<code>@ricoz/api</code>, <code>@ricoz/web</code>).
+      Scripts at the root are the intended entry points: <code>dev</code>, <code>build</code>,
+      <code>start</code>, <code>test</code>, <code>typecheck</code>, <code>test:mongo</code>,
+      <code>test:e2e</code>, <code>format</code>, <code>check</code>.
+    </p>
+
+    <h2>2. Runtime topology and request flow</h2>
+    <pre>
+browser ──same-origin──▶ Next.js :3000 ──rewrite /api/:path*──▶ Express :4000 ──Mongoose──▶ MongoDB (replica set)
+                              │                                        │
+                    App Router shell                        Zod → auth → authorize → domain
+                    React state, charts                     → transaction → audit → JSON</pre>
+    <ul>
+      <li>
+        The browser never talks to port 4000 directly and never holds a token in
+        <code>localStorage</code>. The session is an HTTP-only cookie scoped to <code>/api</code>.
+      </li>
+      <li>
+        <code>API_INTERNAL_URL</code> is read at Next.js build/run time; in Docker it is
+        <code>http://api:4000</code>, locally <code>http://127.0.0.1:4000</code>.
+      </li>
+      <li>
+        Every mutation must carry an <code>Origin</code> header equal to <code>WEB_ORIGIN</code>,
+        otherwise <code>403</code>. This is a CSRF control that works without a token.
+      </li>
+      <li>
+        Express replies <code>Cache-Control: no-store</code> on all <code>/api</code> responses.
+      </li>
+    </ul>
+    <h3>Boot sequence</h3>
+    <pre>
+createApp()
+  demoMode = options.demoMode ?? process.env.DEMO_MODE !== 'false'   // false ⇒ 503 at boot
+  store    = options.store ?? await createStore(MONGODB_URI || '')   // '' ⇒ memory adapter
+  await seed(store)                      // no-op when users already exist
+  helmet → cors(origin) → json(1mb) → cookies → rateLimit(1000/15m)
+  → origin+no-store guard → public routes → auth middleware → domain routes → 404 → error mapper</pre>
+    <div class="note">
+      <code>DEMO_MODE=false</code> intentionally throws during <code>createApp()</code>. It is a
+      guardrail, not a production switch. There is no code path in which enabling it gives you real
+      authentication.
+    </div>
+
+    <h2>3. Data model</h2>
+    <p>
+      Seven collections. Every document has a string <code>id</code> and ISO <code>createdAt</code>;
+      MongoDB's <code>_id</code> is stripped on read. Relations are validated in application code —
+      MongoDB does not enforce foreign keys.
+    </p>
+    <table>
+      <tr>
+        <th style="width: 13%">Collection</th>
+        <th>Key fields</th>
+        <th style="width: 34%">Indexes / invariants</th>
+      </tr>
+      <tr>
+        <td><code>entities</code></td>
+        <td>
+          id, code, name, parentId, currency=INR, financialYearStartMonth=4, status, industry,
+          email, address, registrationNumber
+        </td>
+        <td>
+          unique id, unique code; parentId must exist and must not create a cycle; no delete
+          endpoint.
+        </td>
+      </tr>
+      <tr>
+        <td><code>users</code></td>
+        <td>id, name, email (lowercase), role, entityIds[], status, demoIdentity</td>
+        <td>unique id, unique email; built-in demo users must stay active and keep their role.</td>
+      </tr>
+      <tr>
+        <td><code>accounts</code></td>
+        <td>id, code (4–8 digits), name, type, isCash</td>
+        <td>
+          unique id, unique code; <code>isCash ⇒ type='asset'</code>; immutable once referenced.
+        </td>
+      </tr>
+      <tr>
+        <td><code>journals</code></td>
+        <td>
+          id, entityId, date, reference, description, source, cashFlowCategory, fingerprint,
+          importId?, createdBy, lines[]
+        </td>
+        <td>
+          unique id; <code>(entityId,fingerprint)</code> unique;
+          <code>(entityId,date,reference)</code> unique; index on entityId, date.
+        </td>
+      </tr>
+      <tr>
+        <td><code>imports</code></td>
+        <td>
+          id, entityId, fileName, createdBy, status, headers[], sourceRows[], mapping, preview[],
+          validationErrors[], rowCount, journalCount, completedAt
+        </td>
+        <td>
+          unique id; status machine <code>mapping → ready|invalid → completed</code>;
+          <code>sourceRows</code> never leaves the server.
+        </td>
+      </tr>
+      <tr>
+        <td><code>sessions</code></td>
+        <td>id, tokenHash, userId, expiresAt</td>
+        <td>unique id, unique tokenHash, TTL index on expiresAt. Raw token is never stored.</td>
+      </tr>
+      <tr>
+        <td><code>audit</code></td>
+        <td>id, actorId, actorName, action, entityId?, detail</td>
+        <td>unique id; filtered by scope on read; not tamper-proof.</td>
+      </tr>
+    </table>
+    <h3>Journal lines are embedded, and that is the design</h3>
+    <pre>
+{ "accountCode": "5200", "debit": "123.45", "credit": "0", "counterpartyEntityId": null }</pre>
+    <p>
+      A balanced posted journal is the single source of truth. Ledger, trial balance, P&amp;L,
+      balance sheet, and cash flow are all <em>derived on request</em>. There is deliberately no
+      report table, no stored total, and no line-level collection, so two competing versions of the
+      same number cannot drift apart. The cost: reports are O(journals × accounts) in memory, and
+      there is no period snapshot to freeze.
+    </p>
+    <h3>Memory adapter semantics</h3>
+    <p>
+      <code>memoryStore()</code> exposes the same interface. Transactions are serialized through a
+      queue and commit a cloned snapshot only after the callback resolves; a throw rolls the whole
+      snapshot back. It is not durable and not multi-process safe — never run more than one API
+      process in memory mode.
+    </p>
+
+    <h2>4. Financial engine</h2>
+    <h3>Invariants enforced on every journal</h3>
+    <ul>
+      <li>
+        Date matches <code>YYYY-MM-DD</code> and round-trips through <code>Date</code> (real
+        calendar date).
+      </li>
+      <li>Reference present, ≤80 chars; description ≤500.</li>
+      <li>
+        At least two lines; each line has a debit XOR a credit; amounts match
+        <code>^(?:0|[1-9]\d{0,11})(?:\.\d{1,2})?$</code>.
+      </li>
+      <li><code>sum(debit) === sum(credit)</code> exactly, and the total is &gt; 0.</li>
+      <li>
+        <code>cashFlowCategory ∈ {operating, investing, financing, none}</code>; if any cash account
+        moves, <code>none</code> is rejected.
+      </li>
+      <li>Counterparty, if present, must be a different existing entity in scope.</li>
+    </ul>
+    <h3>Sign conventions</h3>
+    <pre>
+balance(account) = asset|expense  → debit − credit
+                   liability|equity|revenue → credit − debit
+
+Revenue  = Σ revenue credits − debits   (in period)
+Expenses = Σ expense debits − credits   (in period)
+Profit   = Revenue − Expenses           (in period)
+
+Assets   = Σ asset closing balances          (through `to`)
+Liabilities = Σ liability closing balances   (through `to`)
+AccumulatedEarnings = Σ revenue − Σ expense  (through `to`, unclosed)
+Equity   = Σ equity closing + AccumulatedEarnings
+Check    = Assets − Liabilities − Equity
+</pre>
+    <h3>Cash flow</h3>
+    <pre>
+openingCash = cash movement where date &lt; from
+closingCash = cash movement where date ≤ to
+netChange   = closingCash − openingCash
+per category = cash movement in period, grouped by journal.cashFlowCategory
+reconciliationDifference = netChange − Σ(categories)      // must be 0
+</pre>
+    <p>
+      Cash is any account with <code>isCash</code> (only <code>1000</code> in the seed). Opening
+      cash exists because the period filters dates while the cash accounts accumulate.
+    </p>
+    <h3>Fingerprints</h3>
+    <pre>
+fingerprint = sha256(JSON.stringify([
+  date, cashFlowCategory,
+  sorted(line ⇒ `${accountCode}:${debit}:${credit}:${counterpartyEntityId ?? ''}`)
+]))</pre>
+    <p>
+      Reference and line order are excluded on purpose: the same economics under a different
+      reference is still a duplicate. The unique index <code>(entityId, fingerprint)</code> is the
+      second barrier behind the application check, and it is what makes concurrent imports safe.
+    </p>
+    <div class="warn">
+      <strong>Known false-positive class.</strong> Two genuinely identical same-day payments to the
+      same account with the same category and amount will collide. The correct resolution is to
+      change something in the source (reference is not enough) or to post the second one as a manual
+      adjustment. Do not weaken the check casually; it is the main protection against
+      double-importing a file.
+    </div>
+
+    <h2>5. Import pipeline</h2>
+    <pre>
+POST /imports/inspect   multipart(entityId,file)
+  ├─ extension &amp; content-type gate; 2 MB limit (multer memoryStorage)
+  ├─ CSV  → Papa.parse, no parse errors, matrix of strings
+  ├─ XLSX → yauzl preflight: ≤1,500 entries, ≤20 MB expanded, no vbaProject/encryption
+  │          → ExcelJS: exactly one worksheet, ≤5,001 rows, ≤30 columns, plain values only
+  ├─ headers: non-empty, unique, ≤80 chars, ≤30 columns
+  ├─ build draft { status:'mapping', sourceRows, headers }
+  └─ suggest mapping by normalizing header names (lowercase, strip space/_/-)
+
+POST /imports/:id/preview  { mapping }
+  ├─ all 8 keys present; each mapped source column used once
+  ├─ group rows by `${date}|${reference}`
+  ├─ per group: consistent cashFlowCategory, validateJournal(), normalise to 2dp
+  ├─ fingerprint + duplicate check against (a) this batch (b) entity's journals
+  └─ status = ready | invalid; preview ≤100 rows, errors ≤200; every row validated
+
+POST /imports/:id/commit   (no body)
+  └─ in ONE transaction: reload draft → re-run the same validation against live data
+     → insert journals → mark import completed, clear sourceRows → write audit
+</pre>
+    <p>
+      Preview is pure: it never writes journals. Commit re-validates inside the transaction because
+      the world can change between preview and commit; if a competing import slipped in, the whole
+      commit fails with <code>422</code> and nothing is inserted. Uploads are memory buffers and are
+      never written to disk.
+    </p>
+    <div class="note">
+      <strong>Content sniffing.</strong> A <code>.xlsx</code> is accepted as a workbook only if the
+      ZIP preflight passes and ExcelJS loads it. The expanded size is counted by streaming every
+      entry, not by trusting the ZIP metadata — zip-bomb protection.
+    </div>
+
+    <h2>6. API surface</h2>
+    <p>
+      Base <code>/api</code> through the proxy (direct <code>http://localhost:4000/api</code>).
+      Errors: <code>{ error, details? }</code>. Codes: <code>400</code> malformed/mapping,
+      <code>401</code> no session, <code>403</code> role/entity/origin, <code>404</code> missing,
+      <code>409</code> duplicate/state, <code>422</code> financial validation, <code>429</code> rate
+      limit, <code>500</code> generic.
+    </p>
+    <table>
+      <tr>
+        <th style="width: 30%">Endpoint</th>
+        <th style="width: 12%">Access</th>
+        <th>Notes</th>
+      </tr>
+      <tr>
+        <td><code>GET /health</code></td>
+        <td>public</td>
+        <td><code>{status, mode:"demo", storage:"memory"|"mongodb"}</code></td>
+      </tr>
+      <tr>
+        <td><code>GET /meta</code></td>
+        <td>public</td>
+        <td>mode, storage, <code>smsConfigured:false</code>, warning</td>
+      </tr>
+      <tr>
+        <td><code>POST /auth/demo</code></td>
+        <td>public</td>
+        <td>
+          body <code>{role:"admin"|"user"}</code>; 30/15min limiter; sets 8h
+          <code>ricoz_session</code> cookie; writes audit
+        </td>
+      </tr>
+      <tr>
+        <td><code>POST /auth/logout</code></td>
+        <td>session</td>
+        <td>deletes the session document, clears cookie</td>
+      </tr>
+      <tr>
+        <td><code>GET /bootstrap</code></td>
+        <td>session</td>
+        <td>
+          user, permitted entities, accounts, users (all for admin), mode, storage, default period
+        </td>
+      </tr>
+      <tr>
+        <td><code>GET/POST/PUT /entities</code></td>
+        <td>read: session · write: admin</td>
+        <td>
+          Zod strict schema; parent cycle walk; <code>userIds</code> replaces assignments; code
+          <code>RZ-00n</code>
+        </td>
+      </tr>
+      <tr>
+        <td><code>GET/POST/PUT /users</code></td>
+        <td>admin</td>
+        <td>unique lowercase email; protected demo identities; new users cannot sign in</td>
+      </tr>
+      <tr>
+        <td><code>GET/POST /accounts</code></td>
+        <td>read: session · write: admin</td>
+        <td>code 4–8 digits; <code>isCash ⇒ asset</code></td>
+      </tr>
+      <tr>
+        <td><code>POST /journals</code></td>
+        <td>admin</td>
+        <td>validate → duplicate guard → insert + audit inside one transaction</td>
+      </tr>
+      <tr>
+        <td><code>GET /imports</code></td>
+        <td>session</td>
+        <td>
+          permitted entities only, newest first, <code>sourceRows</code> stripped by
+          <code>safeImport</code>
+        </td>
+      </tr>
+      <tr>
+        <td><code>POST /imports/inspect</code></td>
+        <td>session</td>
+        <td>multipart; limits as above</td>
+      </tr>
+      <tr>
+        <td><code>POST /imports/:id/preview</code></td>
+        <td>session</td>
+        <td>mapping body; returns 200 even when rows fail</td>
+      </tr>
+      <tr>
+        <td><code>POST /imports/:id/commit</code></td>
+        <td>session</td>
+        <td>repeat commit ⇒ 409; stale duplicates ⇒ 422</td>
+      </tr>
+      <tr>
+        <td><code>GET /reports</code></td>
+        <td>session</td>
+        <td>
+          <code>from</code>, <code>to</code>, <code>entities</code> (comma list); one unauthorized
+          id ⇒ 403
+        </td>
+      </tr>
+      <tr>
+        <td><code>GET /reports/export</code></td>
+        <td>session</td>
+        <td>
+          <code>type</code> ∈ pnl|balance-sheet|cash-flow|trial-balance|ledger|consolidated,
+          <code>format</code> ∈ csv|xlsx; formula-prefix escaping; warning header rows
+        </td>
+      </tr>
+      <tr>
+        <td><code>GET /audit</code></td>
+        <td>session</td>
+        <td>latest 200 visible; admin sees all, user sees permitted entity + own events</td>
+      </tr>
+    </table>
+    <h3>Authorization model</h3>
+    <pre>
+admin      → every entity, user management, adjustments
+user       → only entityIds[] on the user document; reads, imports, previews, commits
+every request → reload user from store (role/status/entityIds), not from the cookie
+origin guard  → mutations must match WEB_ORIGIN exactly
+</pre>
+    <p>
+      Because the user document is reloaded per request, deactivating a profile or changing
+      assignments takes effect on the next call without waiting for cookie expiry. There is no role
+      caching to invalidate.
+    </p>
+
+    <h2>7. Frontend architecture</h2>
+    <ul>
+      <li>
+        <code>app/layout.tsx</code> injects a tiny blocking theme script (no flash), the skip link,
+        and <code>WorkspaceProvider</code>. The provider lives in the layout so filter state
+        survives navigation between the root and catch-all routes.
+      </li>
+      <li>
+        <code>app/page.tsx</code> and <code>app/[...slug]/page.tsx</code> both render
+        <code>FinanceApp</code>; navigation is driven by <code>usePathname()</code>, so there is no
+        per-page data fetching to duplicate.
+      </li>
+      <li>
+        <code>finance-app.tsx</code> owns session, bootstrap, report, imports, dialogs, toasts, and
+        theme. It derives the report query from the shared filters and aborts in-flight requests on
+        change (<code>AbortController</code>).
+      </li>
+      <li>
+        <code>lib/api.ts</code> is the only fetch path: <code>/api</code> prefix,
+        <code>credentials:'same-origin'</code>, <code>cache:'no-store'</code>, JSON content type
+        unless the body is <code>FormData</code>, and a typed <code>ApiError</code> carrying status
+        + details.
+      </li>
+      <li>
+        Money formatting: <code>Intl.NumberFormat('en-IN', {currency:'INR'})</code>. Strings from
+        the API are converted to <code>Number</code> <em>only</em> for display and charts — never
+        for arithmetic that feeds back into a request.
+      </li>
+      <li>
+        <code>DataTable</code> in <code>ui.tsx</code> provides search, sort, pagination, and the
+        export/print control used by every report.
+      </li>
+    </ul>
+    <div class="note">
+      <strong>Shipped truth.</strong> <code>globals.css</code> is ~3,600 lines and carries the
+      design system; changes there have the widest blast radius in the repo. Prefer extending
+      existing tokens over adding new ones.
+    </div>
+
+    <h2>8. Security posture</h2>
+    <table>
+      <tr>
+        <th style="width: 26%">Control</th>
+        <th>Implementation</th>
+      </tr>
+      <tr>
+        <td>Session</td>
+        <td>
+          32 random bytes, only the SHA-256 hash stored; HTTP-only, SameSite=Lax,
+          <code>Path=/api</code>, <code>Secure</code> when <code>COOKIE_SECURE=true</code>, 8h
+          expiry + TTL index.
+        </td>
+      </tr>
+      <tr>
+        <td>CSRF</td>
+        <td>
+          Exact <code>Origin</code> match on every non-GET; SameSite=Lax; no token in JS-readable
+          storage.
+        </td>
+      </tr>
+      <tr>
+        <td>Authorization</td>
+        <td>
+          Role check middleware + per-entity <code>allowed()</code>; user reloaded per request;
+          entity write path requires <code>active</code>.
+        </td>
+      </tr>
+      <tr>
+        <td>Headers</td>
+        <td>
+          helmet on the API; Next.js sets nosniff, referrer policy,
+          <code>X-Frame-Options: DENY</code>, restrictive permissions policy.
+        </td>
+      </tr>
+      <tr>
+        <td>Rate limits</td>
+        <td>1,000 requests / 15 min per IP on <code>/api</code>; 30 sign-ins / 15 min.</td>
+      </tr>
+      <tr>
+        <td>Input bounds</td>
+        <td>
+          JSON body 1 MB; upload 2 MB; ZIP 20 MB expanded / 1,500 entries; 5,000 rows; 30 columns;
+          1,000 chars per cell; Zod strict schemas reject unknown keys.
+        </td>
+      </tr>
+      <tr>
+        <td>Output safety</td>
+        <td>
+          Formula-prefix escaping in CSV/XLSX; React escapes rendered text; storage/indexes are
+          error-mapped to generic messages, no stack traces to clients.
+        </td>
+      </tr>
+      <tr>
+        <td>Proxy trust</td>
+        <td>
+          <code>TRUST_PROXY=true</code> only behind a real reverse proxy, so rate limiting sees
+          client IPs correctly.
+        </td>
+      </tr>
+    </table>
+    <div class="stop">
+      <strong>Out of scope by design.</strong> Identity verification, account recovery, admin
+      provisioning, secrets management, TLS termination, database authentication, backups,
+      tamper-resistant audit, and DoS protection beyond basic rate limiting. Treat every one of
+      these as a prerequisite before real data.
+    </div>
+
+    <h2>9. Testing and CI</h2>
+    <table>
+      <tr>
+        <th style="width: 26%">Suite</th>
+        <th>What it proves</th>
+      </tr>
+      <tr>
+        <td><code>npm test</code> — 21 node:test cases</td>
+        <td>
+          Public health vs. protected data, origin enforcement, cookie/logout lifecycle, role and
+          entity enforcement, decimal reconciliation, period-vs-cumulative filtering, date
+          validation, entity onboarding + cycle rejection + transactional rollback, import
+          preview-not-post, single atomic commit.
+        </td>
+      </tr>
+      <tr>
+        <td><code>npm run test:mongo</code></td>
+        <td>
+          Same flows against a disposable real MongoDB replica set: transactions, unique indexes,
+          duplicate races.
+        </td>
+      </tr>
+      <tr>
+        <td><code>npm run test:e2e</code></td>
+        <td>
+          Playwright desktop + mobile journeys: sign-in, navigation, import, reports, exports.
+        </td>
+      </tr>
+      <tr>
+        <td><code>npm run typecheck</code></td>
+        <td>Strict TypeScript across the frontend.</td>
+      </tr>
+      <tr>
+        <td><code>npm run format:check</code></td>
+        <td>Prettier gate — CI fails on drift.</td>
+      </tr>
+    </table>
+    <p>
+      CI (<code>.github/workflows/ci.yml</code>) runs format → <code>npm run check</code> (test +
+      typecheck + build) → Mongo integration → Playwright, and uploads failure artifacts. Node 22,
+      20-minute timeout.
+    </p>
+    <pre>
+npm ci
+npm run format:check && npm run check
+npm run test:mongo
+npx playwright install --with-deps chromium && npx playwright test</pre>
+
+    <h2>10. Running, configuring, deploying</h2>
+    <h3>Local (fastest path)</h3>
+    <pre>
+npm ci
+npm run dev        # API :4000 + Next :3000, /api proxied
+# open http://localhost:3000 and pick a demo profile</pre>
+    <div class="warn">
+      <strong>Dev-server trap.</strong> In this repo <code>npm run dev</code> starts the API with
+      <code>node --env-file-if-exists=.env --watch src/server.js</code>. If
+      <code>apps/api/.env</code> does not exist, Node's watch mode prints ".env not found.
+      Continuing without it." and then crashes with <code>ENOENT … watch '…/apps/api/.env'</code>.
+      Create the file (even empty) before starting:
+      <code>touch apps/api/.env apps/web/.env.local</code>.
+    </div>
+    <h3>Environment variables</h3>
+    <table>
+      <tr>
+        <th style="width: 26%">Variable</th>
+        <th style="width: 16%">Default</th>
+        <th>Effect</th>
+      </tr>
+      <tr>
+        <td><code>PORT</code></td>
+        <td>4000</td>
+        <td>API listen port (binds 0.0.0.0).</td>
+      </tr>
+      <tr>
+        <td><code>WEB_ORIGIN</code></td>
+        <td>http://localhost:3000</td>
+        <td>
+          Allowed CORS origin and required mutation <code>Origin</code>. Must match the URL users
+          open.
+        </td>
+      </tr>
+      <tr>
+        <td><code>MONGODB_URI</code></td>
+        <td>empty</td>
+        <td>Empty ⇒ memory adapter. Must be Atlas or a replica set for transactions.</td>
+      </tr>
+      <tr>
+        <td><code>DEMO_MODE</code></td>
+        <td>true</td>
+        <td><code>false</code> ⇒ intentional 503 at boot.</td>
+      </tr>
+      <tr>
+        <td><code>COOKIE_SECURE</code></td>
+        <td>false</td>
+        <td>Set true behind HTTPS.</td>
+      </tr>
+      <tr>
+        <td><code>TRUST_PROXY</code></td>
+        <td>false</td>
+        <td>Set true behind Caddy/nginx/Render so client IPs are correct.</td>
+      </tr>
+      <tr>
+        <td><code>API_INTERNAL_URL</code></td>
+        <td>http://127.0.0.1:4000</td>
+        <td>Server-side rewrite target for Next.js.</td>
+      </tr>
+    </table>
+    <h3>Docker</h3>
+    <pre>
+docker compose up --build -d    # mongo(rs0) + api + web; UI on 127.0.0.1:3000
+docker compose down             # keeps the mongo_data volume</pre>
+    <p>
+      The compose file starts single-node MongoDB with a replica set (transactions need it),
+      publishes no database port, and does not enable DB auth — it is a local demo only.
+      <code>Caddyfile</code> provides the optional HTTPS reverse proxy (<code>DEMO_DOMAIN</code>)
+      with zstd/gzip and <code>X-Robots-Tag: noindex</code>.
+    </p>
+    <h3>Single-service hosting (Render free tier)</h3>
+    <pre>
+Build: npm ci --include=dev &amp;&amp; npm run build
+Start: ./node_modules/.bin/concurrently --kill-others \
+         "PORT=4000 node apps/api/src/server.js" \
+         "node node_modules/next/dist/bin/next start apps/web --hostname 0.0.0.0"
+Env:  DEMO_MODE=true  MONGODB_URI=…  API_INTERNAL_URL=http://127.0.0.1:4000
+      WEB_ORIGIN=https://YOUR-SERVICE.onrender.com  COOKIE_SECURE=true  TRUST_PROXY=true</pre>
+
+    <h2>11. Known gaps and the order to fix them</h2>
+    <table>
+      <tr>
+        <th style="width: 5%">#</th>
+        <th style="width: 24%">Gap</th>
+        <th style="width: 30%">Why it blocks real use</th>
+        <th>Suggested first step</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Public demo auth</td>
+        <td>Anyone can be Admin</td>
+        <td>
+          Real identity provider or OTP + recovery, server-side provisioning, session rotation
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>No period close / lock</td>
+        <td>Posted history can change after reporting</td>
+        <td>Period records, closing status, posting guard, closing journals</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>No approval workflow</td>
+        <td>No segregation of duties</td>
+        <td>Draft → submitted → approved on journals/imports, role-gated</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>No intercompany elimination</td>
+        <td>Combined numbers are not consolidated numbers</td>
+        <td>Counterparty-driven elimination entries, ownership %, FX table</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>No tax engine</td>
+        <td>GST/TDS cannot be represented correctly</td>
+        <td>Tax codes per line, tax reports, accountant sign-off</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Reports computed in memory</td>
+        <td>Full-scan cost at real volumes</td>
+        <td>Aggregation pipelines, date/entity indexes, cached period snapshots</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>No durable jobs</td>
+        <td>Large imports block the request</td>
+        <td>Queue + worker, resumable imports, progress endpoints</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Audit is mutable</td>
+        <td>Not evidence</td>
+        <td>Append-only store, hash chaining, external retention</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>No backups/restore</td>
+        <td>One disk failure ends the demo</td>
+        <td>Managed snapshots, tested restore runbook, monitoring</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>No source-system connectors</td>
+        <td>Manual CSV for every source</td>
+        <td>Account crosswalk table, connector adapters, mapping templates</td>
+      </tr>
+    </table>
+
+    <h2>12. Practical traps</h2>
+    <ul>
+      <li>
+        <strong>Standalone MongoDB fails.</strong> Transactions require a replica set; a single
+        <code>mongod</code> without <code>--replSet</code> breaks entity and import commits.
+      </li>
+      <li>
+        <strong>Multiple API processes in memory mode</strong> each hold their own dataset; sessions
+        and journals diverge. Use MongoDB before scaling.
+      </li>
+      <li>
+        <strong>Concurrent seeders.</strong> <code>seed()</code> only checks for existing users;
+        several processes booting against an empty database can race. Boot one instance first.
+      </li>
+      <li>
+        <strong><code>WEB_ORIGIN</code> mismatch</strong> looks like a broken login but is a
+        <code>403</code> origin rejection. Phone testing over LAN needs
+        <code>WEB_ORIGIN=http://&lt;lan-ip&gt;:3000</code> and an API restart.
+      </li>
+      <li>
+        <strong>Amounts are strings everywhere.</strong> Sending <code>123.4</code> as a JSON
+        number, or <code>"1,234.50"</code>, fails validation. Send <code>"123.40"</code>.
+      </li>
+      <li>
+        <strong>Mapping does not translate account codes.</strong> Only column <em>names</em> are
+        mapped; the values must already exist in the common chart.
+      </li>
+      <li>
+        <strong>Print respects table search; export does not.</strong> Consequently printed and
+        downloaded totals can legitimately differ.
+      </li>
+      <li>
+        <strong>ExcelJS <code>uuid</code> override.</strong> <code>package.json</code> forces
+        <code>uuid@^11.1.1</code> for ExcelJS; removing the override reintroduces a known advisory
+        and can break XLSX import/export.
+      </li>
+      <li>
+        <strong><code>.env</code> absence breaks <code>--watch</code></strong> in
+        <code>npm run dev</code> (see §10). Create the files or run <code>npm start</code> instead.
+      </li>
+    </ul>
+
+    <p
+      style="
+        margin-top: 16px;
+        font-size: 8.2pt;
+        color: #5d6675;
+        border-top: 1px solid #e3e6eb;
+        padding-top: 8px;
+      "
+    >
+      Companion document: the <strong>User Guide</strong>, which explains the same product from a
+      finance user's point of view. Both documents are generated from the repository at commit
+      <code>3a725d8</code> and the running application.
+    </p>
+  </body>
+</html>
